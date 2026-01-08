@@ -1,58 +1,46 @@
 # Project3 — Police Traffic Stops Analysis
 
-Short analysis of a police traffic stops dataset using a Jupyter notebook. The project explores cleaning, basic aggregation, and simple visualizations to answer questions about stops (e.g., who is searched more often, speeding by gender, mean stop duration, and age distributions per violation).
+Exploratory analysis of a police traffic stops dataset. The notebook walks through light cleaning, aggregations, and simple transformations to answer questions about who gets stopped, searched, and how long stops take.
 
-## Files in this repository
-- `Project3.ipynb` — Jupyter notebook with the full exploratory analysis and code (primary work file).
-- `Police_Data.csv` — Dataset used by the notebook (do not share if it contains private data).
+## Repository contents
+- `Project3.ipynb`: main notebook with all code and outputs
+- `Police_Data.csv`: source dataset used by the notebook
 
-## Overview of the analysis
-- Data loading and initial inspection: `df.head()`, `df.info()`, `df.shape`.
-- Removed a mostly-empty column (`country_name`).
-- Investigated speeding stops and compared counts by `driver_gender`.
-- Explored whether gender affects search rates (`search_conducted`).
-- Converted `stop_duration` textual ranges into numeric minute estimates and computed the mean.
-- Compared age distributions per `violation` using groupby and descriptive statistics (`df.groupby('violation').driver_age.describe()`).
+## What the notebook does
+- Load and inspect data shape and schema (`df.head()`, `df.info()`, `df.shape`).
+- Drop an all-missing column (`country_name`) and remove remaining null rows.
+- Examine speeding stops and compare counts by `driver_gender`.
+- Check whether search rates differ by gender via `search_conducted` aggregation.
+- Map `stop_duration` buckets (`0-15 Min`, `16-30 Min`, `30+ Min`) to approximate minutes to compute the mean stop length.
+- Describe age distributions per `violation` using `groupby` and `describe()`.
 
 ## Requirements
-- Python 3.8+ recommended.
-- Key Python packages: pandas, numpy, matplotlib, seaborn, jupyter
+- Python 3.8+
+- Packages: pandas, numpy, matplotlib, seaborn, jupyter
 
-You can install the minimum dependencies with pip.
+Install the basics with pip:
 
-## Quick setup (PowerShell)
 ```powershell
-# create a virtual environment
 python -m venv .venv
-# activate it in PowerShell
 .\.venv\Scripts\Activate.ps1
-# install required packages
 pip install pandas numpy matplotlib seaborn jupyter
 ```
 
-## How to run
-1. Place `Police_Data.csv` in the same folder as `Project3.ipynb` (it already is in this repository).
-2. Start Jupyter and open the notebook:
+## How to run the notebook
+1. Keep `Police_Data.csv` in the same folder as `Project3.ipynb`.
+2. Launch Jupyter from this directory:
 
 ```powershell
 jupyter notebook Project3.ipynb
 ```
 
-Follow the notebook cells in order. The notebook contains sections for data cleaning, aggregation, and conversions (for example mapping `stop_duration` values to approximate minutes before computing the mean).
+3. Run cells top-to-bottom to reproduce the analysis and outputs.
 
-## Notes & suggestions (next steps)
-- Add a `requirements.txt` to pin exact package versions used for reproducibility (I can generate one from your environment if you want).
-- Add visualizations (histograms, boxplots, violin plots) to better compare age distributions by violation.
-- Add handling for missing values and a small data validation step to document assumptions (e.g., how `stop_duration` mapping was chosen).
-- If the dataset contains sensitive information, consider anonymizing or removing PII before sharing.
+## Ideas for improvement
+- Add plots (e.g., box/violin plots) for age by violation and bar charts for gender comparisons.
+- Document the rationale for `stop_duration` minute mapping and consider alternative encodings.
+- Add a `requirements.txt` for reproducibility.
+- Include data checks for outliers or unexpected categories (e.g., new `violation` values).
 
-## License & attribution
-This repository does not include an explicit license. If you want to make this project public, tell me which license you'd like and I can add a LICENSE file.
-
----
-If you'd like, I can also:
-- create a `requirements.txt` or `environment.yml` for reproducibility,
-- add a short set of visualizations to the notebook,
-- or tidy up the notebook into a clean, reproducible analysis script.
-
-Request next step or say which of the above you'd like me to do.
+## License
+No license specified yet. Tell me your preferred license and I can add it.
